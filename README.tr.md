@@ -11,7 +11,7 @@ Netkavion; profesyonellerin ağ kurduğu, fikir paylaştığı, iş fırsatları
 ## Kurulum (Windows, Linux, macOS)
 
 1. Node.js 22.13 veya üzerini kurun (24 önerilir).
-2. ZIP arşivini açıp terminalde Netkavion klasörüne geçin.
+2. Depoyu `git clone https://github.com/cavusogluercument/netkavion.git` ile klonlayın (veya ZIP indirin) ve terminalde proje klasörüne geçin.
 3. `npm start` çalıştırın.
 4. Tarayıcıdan **http://127.0.0.1:3000** adresine girin.
 5. **Demo hesabını keşfet** seçeneğiyle giriş yapın veya yeni hesap oluşturun.
@@ -30,6 +30,11 @@ Demo kullanıcı: `demo@netkavion.test` / `DemoPass2026!`. Gerçek hesap bilgisi
 | Şirketler | Şirket keşfetme, takip ve ilan sayısı | [Şirketler](docs/screenshots/06-companies.png) |
 | Bildirimler | İşlem bildirimleri, okunma durumu | [Bildirimler](docs/screenshots/07-notifications.png) |
 | Profil | Başlık, isim, biyografi, yetenek ve konum düzenleme | [Profil](docs/screenshots/08-profile.png), [Düzenleme](docs/screenshots/12-profile-edit.png) |
+| Deneyim ve eğitim | İş deneyimi ve eğitim kayıtlarını ekleme, düzenleme ve silme | [Deneyim ve eğitim](docs/screenshots/16-experience-education.png) |
+| Portfolyo | Proje ve sertifika kayıtları | [Portfolyo](docs/screenshots/17-portfolio-certificates.png), [Ekleme](docs/screenshots/18-portfolio-create.png) |
+| Profil medyası | Profil fotoğrafı ve kapak görseli yükleme/silme | [Görseller](docs/screenshots/20-profile-media.png) |
+| Gizlilik | İş arama durumu ve detaylı profil görünürlüğü | [Ayarlar](docs/screenshots/19-privacy-settings.png), [Üye profili](docs/screenshots/22-member-profile.png) |
+| CV | HTML önizleme ve indirme; tarayıcıdan PDF olarak yazdırma | [CV](docs/screenshots/21-cv-preview.png) |
 | Kaydedilenler | Kaydedilmiş gönderiler ve ilanlar | [Kaydedilenler](docs/screenshots/09-saved.png) |
 | Mobil | Responsive görünüm | [Mobil](docs/screenshots/13-mobile-feed.png) |
 
@@ -46,10 +51,10 @@ npm ci
 npx playwright install chromium
 npm run screenshots
 ```
-9 API testi ve Chromium tarayıcı smoke testi yerel ortamda geçti. 15 ekran görüntüsü çalıştırılan uygulamadan alındı. GitHub Actions akışı hazırlandı, ancak GitHub üzerinde yürütülmedi.
+15 API testi ve Chromium tarayıcı smoke testi yerel ortamda geçti. 22 ekran görüntüsü çalıştırılan uygulamadan alındı. GitHub Actions akışı hazırlandı; uzaktaki CI sonucu henüz doğrulanmadı.
 
-## Sınırlar
-İş ilanları, kişiler ve şirketler örnek kayıtlardır. Başvurular yalnızca yerel demo veritabanına kaydedilir. Canlı mesaj iletimi (WebSocket), e-posta doğrulama, parola sıfırlama, dosya yükleme, moderasyon, işe alım paneli ve üretim güvenlik denetimi henüz yoktur. Demo modunu kapatmak tek başına üretime hazır hale getirmez. [Güvenlik](SECURITY.md)
+## Sınırlar (v0.2.0)
+İş ilanları, kişiler ve şirketler örnek kayıtlardır. Başvurular yalnızca yerel demo veritabanına kaydedilir. Canlı mesaj iletimi (WebSocket), e-posta doğrulama, parola sıfırlama, moderasyon, işe alım paneli ve üretim güvenlik denetimi henüz yoktur. Gizlilik ayarları ayrıntılı profili kapsar; ad, unvan, profil fotoğrafı ve mevcut gönderiler giriş yapmış üyelere görünür kalır. Demo modunu kapatmak tek başına üretime hazır hale getirmez. [Güvenlik](SECURITY.md)
 
 ## İsim araştırması
 20.12.2026 tarihinde Netkavion için web, GitHub ve mağaza/marka/alan adı anahtar kelimeleriyle tam ad aramalarında indeksli eşleşme görülmedi. Resmî marka tescili, WHOIS/RDAP ve mağaza içi müsaitlik kontrolü yapılmış değildir; isim geçici marka adıdır.

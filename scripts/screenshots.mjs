@@ -7,7 +7,8 @@ const server=createApp({dbPath:':memory:'});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
-const page=await browser.newPage({viewport:{width:1440,height:1050},deviceScaleFactor:1});
+const context=await browser.newContext({viewport:{width:1440,height:1050},deviceScaleFactor:1});
+const page=await context.newPage();
 const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('response',r=>{if(r.status()>=500)errors.push(r.status()+' '+r.url());});
@@ -33,6 +34,40 @@ try{
    await page.goto(base+'/#'+route);
    await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();
    await shot(name);
+   if(route==='profile'){
+     await page.locator('#section-experience').scrollIntoViewIfNeeded();await shot('16-experience-education');
+     await page.locator('#section-project').scrollIntoViewIfNeeded();await shot('17-portfolio-certificates');
+     await page.locator('#section-project').getByRole('button',{name:'Ekle'}).click();
+     await page.locator('#entry-form input[name=title]').fill('Erişilebilir Kariyer Paneli');
+     await page.locator('#entry-form input[name=subtitle]').fill('Ürün tasarım portfolyosu');
+     await page.locator('#entry-form input[name=start_month]').fill('2026-01');
+     await page.locator('#entry-form textarea').fill('Kullanıcı deneyimi ve erişilebilirlik odaklı uygulama.');
+     await shot('18-portfolio-create');await page.getByRole('button',{name:'Kaydı kaydet'}).click();
+     await page.getByRole('heading',{name:'Erişilebilir Kariyer Paneli',exact:true}).waitFor();
+     await page.locator('#section-project .entry-item').filter({hasText:'Erişilebilir Kariyer Paneli'}).getByRole('button',{name:'Kaydı düzenle'}).click();
+     await page.locator('#entry-form input[name=title]').fill('Kariyer Paneli · Güncel');
+     await page.getByRole('button',{name:'Kaydı kaydet'}).click();
+     await page.getByRole('heading',{name:'Kariyer Paneli · Güncel',exact:true}).waitFor();
+     await page.locator('#section-project .entry-item').filter({hasText:'Kariyer Paneli · Güncel'}).getByRole('button',{name:'Kaydı düzenle'}).click();
+     await page.getByRole('button',{name:'Sil',exact:true}).click();
+     await page.getByRole('button',{name:'Kaydı sil',exact:true}).click();
+     await page.getByRole('heading',{name:'Kariyer Paneli · Güncel',exact:true}).waitFor({state:'hidden'});
+     await page.getByRole('button',{name:'Ayarları yönet'}).click();await shot('19-privacy-settings');
+     await page.locator('#settings-form select').selectOption('connections');
+     await page.getByRole('button',{name:'Ayarları kaydet'}).click();
+     await page.getByText('Bağlantılar',{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Fotoğraflar'}).click();await shot('20-profile-media');
+     await page.locator('form.media-form[data-kind="avatar"] input').setInputFiles('docs/screenshots/02-feed.png');
+     await page.locator('form.media-form[data-kind="avatar"]').getByRole('button',{name:'Yükle'}).click();
+     await page.locator('.profile-main .avatar img').waitFor();
+     if(!await page.locator('.profile-main .avatar img').evaluate(img=>img.complete&&img.naturalWidth>0))throw Error('Uploaded image did not render');
+     await page.getByRole('button',{name:'Fotoğraflar'}).click();
+     await page.locator('form.media-form[data-kind="avatar"]').getByRole('button',{name:'Kaldır'}).click();
+     await page.locator('.profile-main .avatar img').waitFor({state:'hidden'});
+     const cv=await page.context().newPage();await cv.setViewportSize({width:1440,height:1050});await cv.goto(base+'/api/profile/cv');await cv.getByRole('heading',{name:'Deniz Yılmaz',level:1}).waitFor();
+     await cv.screenshot({path:'docs/screenshots/21-cv-preview.png',fullPage:true});console.log('Captured 21-cv-preview');await cv.close();
+     await page.goto(base+'/#member-2');await page.getByRole('heading',{name:'Üye profili',level:1,exact:true}).waitFor();await shot('22-member-profile');
+   }
    if(route==='network'){await page.getByRole('button',{name:/İstekler/}).click();await page.getByRole('button',{name:'Kabul et'}).waitFor();await shot('14-connection-requests');}
  }
  await page.goto(base+'/#feed');await page.locator('.post').first().waitFor();
@@ -68,5 +103,5 @@ try{
  await page.getByText('Tarayıcıdan yeni mesaj',{exact:false}).first().waitFor();
  
  if(errors.length)throw Error('Browser errors: '+errors.join('; '));
- console.log('Browser smoke: PASS (login, all 8 routes, post, like, bookmark, comment, apply, profile, send message, mobile)');
+ console.log('Browser smoke: PASS (login, all 8 routes, post, like, bookmark, comment, apply, profile, send message, mobile, entry CRUD, privacy, media upload/delete, CV, member profile)');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

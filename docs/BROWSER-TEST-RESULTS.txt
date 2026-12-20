@@ -9,8 +9,15 @@ Captured 05-messages
 Captured 06-companies
 Captured 07-notifications
 Captured 08-profile
+Captured 16-experience-education
+Captured 17-portfolio-certificates
+Captured 18-portfolio-create
+Captured 19-privacy-settings
+Captured 20-profile-media
+Captured 21-cv-preview
+Captured 22-member-profile
 Captured 09-saved
 Captured 10-create-post
 Captured 11-job-application
 Captured 12-profile-edit
-Browser smoke: PASS (login, all 8 routes, post, like, bookmark, comment, apply, profile, send message, mobile)
+Browser smoke: PASS (login, all 8 routes, post, like, bookmark, comment, apply, profile, send message, mobile, entry CRUD, privacy, media upload/delete, CV, member profile)

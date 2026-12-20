@@ -13,6 +13,8 @@ Independent, full-stack professional networking MVP with an original Turkish-lan
 Requires **Node.js 22.13+** (Node 24 recommended). The runtime uses only built-in Node modules, so no installation is required to start the application.
 
 ```bash
+git clone https://github.com/cavusogluercument/netkavion.git
+cd netkavion
 npm start
 ```
 
@@ -31,7 +33,9 @@ Demo credentials: `demo@netkavion.test` / `DemoPass2026!` (local demo only).
 | Messaging | Conversation list, stored direct text messages between accepted connections |
 | Companies | Company directory, follow/unfollow, open listing counts |
 | Notifications | Stored event notifications, unread counter, mark all read |
-| Profile | Update professional headline, name, location, biography and skills |
+| Profile | Editable identity, skills, experience, education, portfolio projects, certificates, avatar and cover |
+| Profile settings | Open to work, member/connection/private extended profile visibility |
+| CV | Preview and download printable HTML resume (browser Print → Save as PDF) |
 | Saved | Saved posts and jobs |
 | Responsive UI | Desktop sidebar and scrollable mobile navigation |
 
@@ -57,6 +61,16 @@ These PNGs were captured from the running server using Chromium. They are **not 
 | **Profile edit** | **Saved items** |
 | ![Edit profile](docs/screenshots/12-profile-edit.png) | ![Saved](docs/screenshots/09-saved.png) |
 
+| **Experience and education** | **Portfolio and certificates** |
+|---|---|
+| ![Experience and education](docs/screenshots/16-experience-education.png) | ![Portfolio and certificates](docs/screenshots/17-portfolio-certificates.png) |
+| **Add portfolio entry** | **Privacy settings** |
+| ![Add portfolio entry](docs/screenshots/18-portfolio-create.png) | ![Privacy settings](docs/screenshots/19-privacy-settings.png) |
+| **Profile media** | **CV preview** |
+| ![Profile media](docs/screenshots/20-profile-media.png) | ![CV preview](docs/screenshots/21-cv-preview.png) |
+| **Other member profile** | |
+| ![Member profile](docs/screenshots/22-member-profile.png) | |
+
 ### Mobile
 <img src="docs/screenshots/13-mobile-feed.png" alt="Mobile feed, 390px wide" width="300">
 
@@ -69,7 +83,7 @@ npx playwright install chromium
 npm run screenshots       # browser smoke test and screenshot generation
 ```
 
-**Local verification:** 9 API/integration tests passed; Chromium smoke test passed. See [API test log](docs/API-TEST-RESULTS.txt) and [browser test log](docs/BROWSER-TEST-RESULTS.txt). GitHub Actions workflow is supplied, but has not been run on GitHub.
+**Local verification:** 15 API/integration tests passed; Chromium smoke test passed. See [API test log](docs/API-TEST-RESULTS.txt) and [browser test log](docs/BROWSER-TEST-RESULTS.txt). 22 screenshots captured. GitHub Actions workflow is supplied; remote CI success is not yet verified.
 
 ## Configuration
 
@@ -86,7 +100,7 @@ Windows PowerShell: `$env:PORT=8080; npm start`.
 
 ## Status
 
-Version **0.1.0** is an MVP for local demonstration and portfolio use. Do not expose it publicly as-is. No WebSocket/push, email verification, account recovery, media upload, employer dashboard, moderation tooling, anti-abuse/rate limiting, production deployment or load testing is provided. See [SECURITY.md](SECURITY.md) and [roadmap](docs/ROADMAP.md).
+Version **0.2.0** is an MVP for local demonstration and portfolio use. Do not expose it publicly as-is. No WebSocket/push, email verification, account recovery, employer dashboard, moderation tooling, anti-abuse/rate limiting, production deployment or load testing is provided. Profile privacy controls apply to extended profile details; the member name, headline, avatar and existing posts remain discoverable by authenticated users. See [SECURITY.md](SECURITY.md) and [roadmap](docs/ROADMAP.md).
 
 ## License
 

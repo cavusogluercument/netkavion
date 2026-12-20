@@ -1,0 +1,16 @@
+Captured 01-login
+Captured 15-register
+Captured 02-feed
+Captured 13-mobile-feed
+Captured 03-network
+Captured 14-connection-requests
+Captured 04-jobs
+Captured 05-messages
+Captured 06-companies
+Captured 07-notifications
+Captured 08-profile
+Captured 09-saved
+Captured 10-create-post
+Captured 11-job-application
+Captured 12-profile-edit
+Browser smoke: PASS (login, all 8 routes, post, like, bookmark, comment, apply, profile, send message, mobile)

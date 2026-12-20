@@ -1,0 +1,72 @@
+import {createRequire} from 'node:module';
+import {mkdirSync} from 'node:fs';
+import {createApp} from '../src/server.mjs';
+const require=createRequire(import.meta.url);
+const {chromium}=require('playwright');
+const server=createApp({dbPath:':memory:'});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+const page=await browser.newPage({viewport:{width:1440,height:1050},deviceScaleFactor:1});
+const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('response',r=>{if(r.status()>=500)errors.push(r.status()+' '+r.url());});
+mkdirSync('docs/screenshots',{recursive:true});
+const shot=async name=>{await page.screenshot({path:'docs/screenshots/'+name+'.png',fullPage:false});console.log('Captured '+name);};
+try{
+ await page.goto(base);
+ await page.getByRole('heading',{name:'Tekrar hoş geldin'}).waitFor();
+ await shot('01-login');
+ await page.getByRole('button',{name:'Kayıt ol',exact:true}).click();
+ await page.getByRole('heading',{name:'Hesap oluştur',exact:true}).waitFor();
+ await shot('15-register');
+ await page.getByRole('button',{name:'Giriş yap',exact:true}).click();
+ await page.getByRole('button',{name:'Demo hesabını keşfet'}).click();
+ await page.locator('.post').first().waitFor();
+ await shot('02-feed');
+ await page.setViewportSize({width:390,height:844});await shot('13-mobile-feed');
+ const width=await page.evaluate(()=>document.documentElement.scrollWidth);
+ if(width>390)throw Error('Mobile overflow: '+width);
+ await page.setViewportSize({width:1440,height:1050});
+ const routes=[['network','Profesyonel ağın','03-network'],['jobs','Kariyer fırsatları','04-jobs'],['messages','Mesajlar','05-messages'],['companies','Şirketleri keşfet','06-companies'],['notifications','Bildirimler','07-notifications'],['profile','Profilim','08-profile'],['saved','Kaydedilenler','09-saved']];
+ for(const [route,title,name] of routes){
+   await page.goto(base+'/#'+route);
+   await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();
+   await shot(name);
+   if(route==='network'){await page.getByRole('button',{name:/İstekler/}).click();await page.getByRole('button',{name:'Kabul et'}).waitFor();await shot('14-connection-requests');}
+ }
+ await page.goto(base+'/#feed');await page.locator('.post').first().waitFor();
+ await page.getByRole('button',{name:'Topluluğunla bir şey paylaş…'}).click();
+ await page.locator('#post-form textarea').fill('Tarayıcı testi: Netkavion çalışıyor.');
+ await shot('10-create-post');
+ await page.getByRole('button',{name:'Gönderiyi yayınla'}).click();
+ await page.getByText('Tarayıcı testi: Netkavion çalışıyor.',{exact:true}).waitFor();
+ await page.locator('.post').first().getByRole('button',{name:'Beğen'}).click();
+ await page.locator('.post').first().locator('[data-action="like"].selected').waitFor();
+ await page.locator('.post').first().getByRole('button',{name:'Kaydet',exact:true}).click();
+ await page.locator('.post').first().getByRole('button',{name:'Kaydedildi'}).waitFor();
+ await page.locator('.post').first().getByRole('button',{name:'Yorum'}).click();
+ await page.locator('#comment-form input').fill('Tarayıcı yorumu');
+ await page.locator('#comment-form button').click();
+ await page.getByText('Tarayıcı yorumu',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Kapat'}).click();
+ await page.goto(base+'/#jobs');await page.getByRole('heading',{name:'Kariyer fırsatları',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Başvur',exact:true}).click();
+ await page.locator('#apply-form textarea').fill('Demo başvuru notu');
+ await shot('11-job-application');
+ await page.getByRole('button',{name:'Başvuruyu kaydet'}).click();
+ await page.getByRole('button',{name:'Başvuruldu',exact:true}).waitFor();
+ await page.goto(base+'/#profile');await page.getByRole('heading',{name:'Profilim',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Profili düzenle'}).click();
+ await shot('12-profile-edit');
+ await page.locator('#profile-form input[name=headline]').fill('Product Designer · UI Test');
+ await page.getByRole('button',{name:'Değişiklikleri kaydet'}).click();
+ await page.getByText('Product Designer · UI Test',{exact:true}).first().waitFor();
+ await page.goto(base+'/#messages');await page.getByRole('heading',{name:'Mesajlar',exact:true,level:1}).waitFor();
+ await page.locator('#chat-form input').fill('Tarayıcıdan yeni mesaj');
+ await page.locator('#chat-form button').click();
+ await page.getByText('Tarayıcıdan yeni mesaj',{exact:false}).first().waitFor();
+ 
+ if(errors.length)throw Error('Browser errors: '+errors.join('; '));
+ console.log('Browser smoke: PASS (login, all 8 routes, post, like, bookmark, comment, apply, profile, send message, mobile)');
+}finally{await browser.close();await new Promise(r=>server.close(r));}

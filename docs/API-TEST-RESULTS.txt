@@ -1,0 +1,22 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> netkavion@0.1.0 test
+> node --test tests/api.test.mjs
+
+✔ health, authenticated route protection, demo login (22.2441ms)
+✔ register, invalid credentials and duplicate email (76.332387ms)
+✔ profile update and public projection omit secrets (2.829369ms)
+✔ post creation, feed, unlike, comments, bookmark and authorization (9.117891ms)
+✔ connection request, accept, messaging and notifications (7.090703ms)
+✔ job filters, save, apply, duplicate prevention (4.523023ms)
+✔ company follow and people search (2.181848ms)
+✔ validation, cross-origin rejection and logout (2.650463ms)
+✔ production mode blocks demo endpoint (225.756761ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 632.647584

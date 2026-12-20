@@ -1,0 +1,20 @@
+{
+  "name": "netkavion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An independent professional networking platform.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test": "node --test tests/api.test.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

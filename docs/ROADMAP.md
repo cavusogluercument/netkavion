@@ -1,19 +1,19 @@
-# Roadmap
+# Roadmap and scope
 
 ## v0.1.0 — delivered
-Core professional network, persistent storage, accounts, feed, connection requests, company directory, job browsing/save/apply, direct messages, notifications, profile, saved items, screenshots, API and browser tests.
+Core professional networking, accounts, feed, connection requests, company directory, job browsing/save/apply, direct messages, notifications, profile, saved items, screenshots and tests.
 
-## v0.2.0 — extended profile (delivered)
-Experience/education, portfolio projects, certificates, avatar and cover media with basic validation, privacy controls and printable CV.
+## v0.2.0 — delivered
+Experience, education, projects, certificates, profile images, extended privacy controls and printable CV.
 
-## v0.2.x — account hardening (planned)
-Email verification, password recovery, improved media validation, account security and rate limiting.
+## v1.0.0 — final local portfolio release (delivered)
+Local employer workspace, company and listing management, applicant pipeline and candidate tracking with withdrawal, basic account security, mobile correction, expanded automated tests, real screenshots and bilingual documentation.
 
-## v0.3.0 — employer tools
-Company ownership roles, create/edit/publish jobs, applicant pipeline, permissions audit and moderation.
+## Optional future production work (not completed)
+- Email delivery, email verification, MFA, lost-password recovery and account deletion.
+- Verified company identity, delegated staff roles, reporting/blocking, moderation and fraud prevention.
+- Live message delivery via WebSocket/push, read receipts and notification preferences.
+- Independent security/privacy review, robust image decoding and screening, distributed rate limiting, HTTPS, backups/restore, monitoring, accessibility audit and load testing.
+- Deployment, operational maintenance and formal trademark clearance.
 
-## v0.4.0 — communications
-WebSocket delivery, typing status, per-message read receipts, notification preferences, blocked users and reporting.
-
-## v1.0.0 — production readiness
-Threat model, independent security review, rate limiting, backups/restore, deployment architecture, migrations, database scaling, accessibility and load tests, monitoring and privacy/compliance review, trademark clearance.
+This is a complete local portfolio implementation of the documented features, not a claim that every LinkedIn capability or a public production deployment is complete.

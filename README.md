@@ -2,13 +2,13 @@
 
 **Build meaningful professional connections. Discover your next opportunity.**
 
-Independent, full-stack professional networking MVP with an original Turkish-language interface, persistent SQLite storage, and real interactions. Netkavion is not affiliated with LinkedIn or any existing networking service.
+Independent, full-stack professional networking portfolio release with an original Turkish-language interface, persistent SQLite storage, and real interactions. Netkavion is not affiliated with LinkedIn or any existing networking service.
 
 [English](README.md) · [Türkçe](README.tr.md) · [API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
 
 ![Netkavion home feed, captured from the running application](docs/screenshots/02-feed.png)
 
-## Run locally
+## Run locally — v1.0.0
 
 Requires **Node.js 22.13+** (Node 24 recommended). The runtime uses only built-in Node modules, so no installation is required to start the application.
 
@@ -26,10 +26,12 @@ Demo credentials: `demo@netkavion.test` / `DemoPass2026!` (local demo only).
 
 | Module | Working functionality |
 |---|---|
-| Account | Register, sign in, sign out, hashed passwords, cookie session |
+| Account | Register, sign in, sign out, hashed passwords, cookie session, password change, revoke other sessions, basic process-local authentication throttling |
 | Feed | Network/all/own posts, publish and delete own posts, likes, comments, bookmarks |
 | Network | Search by name, headline or skill; request, accept, reject, remove connections |
 | Jobs | Search, work model filters, detail, save, application note and application tracking |
+| Employer | Create/edit own company and job listings, publish, close/reopen, review local applications and update recruiting stage |
+| Application tracking | Applicant-only progress history, status notifications and withdrawal |
 | Messaging | Conversation list, stored direct text messages between accepted connections |
 | Companies | Company directory, follow/unfollow, open listing counts |
 | Notifications | Stored event notifications, unread counter, mark all read |
@@ -39,7 +41,7 @@ Demo credentials: `demo@netkavion.test` / `DemoPass2026!` (local demo only).
 | Saved | Saved posts and jobs |
 | Responsive UI | Desktop sidebar and scrollable mobile navigation |
 
-All example names, companies, and jobs are illustrative seed data. Applications are **recorded locally only**; they are not sent to an outside employer.
+All example names, companies, and jobs are illustrative seed data. Applications are **recorded locally only**; owners of locally created postings can review them in the employer workspace. They are not sent to an outside employer. Company ownership is self-created in this demonstration, not legally verified.
 
 ## Live application screenshots
 
@@ -71,8 +73,18 @@ These PNGs were captured from the running server using Chromium. They are **not 
 | **Other member profile** | |
 | ![Member profile](docs/screenshots/22-member-profile.png) | |
 
+### Recruiting and account security
+
+| Company creation | Job publishing |
+|---|---|
+| ![Create company](docs/screenshots/23-company-create.png) | ![Publish job](docs/screenshots/24-job-publish.png) |
+| **Employer dashboard** | **Candidate pipeline** |
+| ![Employer dashboard](docs/screenshots/25-employer-dashboard.png) | ![Pipeline](docs/screenshots/26-applicant-pipeline.png) |
+| **Application tracking** | **Account security** |
+| ![Application tracking](docs/screenshots/27-application-tracking.png) | ![Account security](docs/screenshots/29-account-security.png) |
+
 ### Mobile
-<img src="docs/screenshots/13-mobile-feed.png" alt="Mobile feed, 390px wide" width="300">
+<img src="docs/screenshots/13-mobile-feed.png" alt="Mobile feed, 390px wide" width="300"> <img src="docs/screenshots/28-mobile-employer.png" alt="Mobile employer, 390px wide" width="300">
 
 ## Tests
 
@@ -83,7 +95,7 @@ npx playwright install chromium
 npm run screenshots       # browser smoke test and screenshot generation
 ```
 
-**Local verification:** 15 API/integration tests passed; Chromium smoke test passed. See [API test log](docs/API-TEST-RESULTS.txt) and [browser test log](docs/BROWSER-TEST-RESULTS.txt). 22 screenshots captured. GitHub Actions workflow is supplied; remote CI success is not yet verified.
+**Local verification:** 25 API/integration tests passed; Chromium smoke test passed. See [API test log](docs/API-TEST-RESULTS.txt) and [browser test log](docs/BROWSER-TEST-RESULTS.txt). 29 screenshots captured. See [GitHub Actions](https://github.com/cavusogluercument/netkavion/actions) for remote CI status. The v0.2 mobile overflow detected on GitHub was addressed in the responsive layout.
 
 ## Configuration
 
@@ -98,9 +110,16 @@ npm run screenshots       # browser smoke test and screenshot generation
 
 Windows PowerShell: `$env:PORT=8080; npm start`.
 
+## Try the recruiting workflow
+
+1. In the employer panel, create a company and publish a test opening.
+2. Open another browser profile or private window, register a separate local account and apply.
+3. Return to the employer panel, select the opening and move the candidate through reviewing, interview and offer (or rejection).
+4. The candidate can see the stage history in **Başvuru takibi** and withdraw. A withdrawn application cannot be resubmitted for the same opening. Closing a job blocks new applications without deleting the history.
+
 ## Status
 
-Version **0.2.0** is an MVP for local demonstration and portfolio use. Do not expose it publicly as-is. No WebSocket/push, email verification, account recovery, employer dashboard, moderation tooling, anti-abuse/rate limiting, production deployment or load testing is provided. Profile privacy controls apply to extended profile details; the member name, headline, avatar and existing posts remain discoverable by authenticated users. See [SECURITY.md](SECURITY.md) and [roadmap](docs/ROADMAP.md).
+Version **1.0.0** is the final local portfolio release, not a production service. Do not expose it publicly as-is. No WebSocket/push, email verification, lost-password recovery, organization verification, admin/moderation workflow, distributed abuse protection, production deployment or load testing is provided. Profile privacy controls apply to extended profile details; the member name, headline, avatar and existing posts remain discoverable by authenticated users. See [SECURITY.md](SECURITY.md) and [roadmap](docs/ROADMAP.md).
 
 ## License
 

@@ -1,28 +1,38 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> netkavion@0.2.0 test
+> netkavion@1.0.0 test
 > node --test tests/*.test.mjs
 
-✔ health, authenticated route protection, demo login (34.875651ms)
-✔ register, invalid credentials and duplicate email (93.076008ms)
-✔ profile update and public projection omit secrets (4.033536ms)
-✔ post creation, feed, unlike, comments, bookmark and authorization (11.6298ms)
-✔ connection request, accept, messaging and notifications (8.178548ms)
-✔ job filters, save, apply, duplicate prevention (6.727704ms)
-✔ company follow and people search (4.241946ms)
-✔ validation, cross-origin rejection and logout (5.892857ms)
-✔ production mode blocks demo endpoint (248.246199ms)
-✔ extended profile seed and private CV authentication (70.361217ms)
-✔ entry create, edit, period validation, ownership and delete (17.547013ms)
-✔ profile visibility is enforced for both details and discovery including connections (15.888471ms)
-✔ profile images validate type, transfer bytes, and protect cover visibility (14.054519ms)
-✔ CV export escapes user-controlled fields and returns download attachment (4.22413ms)
-✔ additive schema migration preserves v0.1 records (2.709491ms)
-ℹ tests 15
+✔ password change verifies current password and invalidates old sessions (298.223314ms)
+✔ revoke other sessions retains current session and protects shared demo (6.167361ms)
+✔ process-local auth throttling returns 429 and Retry-After (7.785224ms)
+✔ health, authenticated route protection, demo login (36.583942ms)
+✔ register, invalid credentials and duplicate email (155.060926ms)
+✔ profile update and public projection omit secrets (2.55814ms)
+✔ post creation, feed, unlike, comments, bookmark and authorization (10.693013ms)
+✔ connection request, accept, messaging and notifications (7.243129ms)
+✔ job filters, save, apply, duplicate prevention (7.148379ms)
+✔ company follow and people search (3.576703ms)
+✔ validation, cross-origin rejection and logout (4.203504ms)
+✔ production mode blocks demo endpoint (258.508282ms)
+✔ company creation, ownership and validation (215.243061ms)
+✔ publish and edit, reject foreign management and invalid data (9.079466ms)
+✔ application visible only to candidate and owner; no self application (8.040222ms)
+✔ pipeline rejects illegal transitions and preserves event history (10.006895ms)
+✔ close and reopen preserve applications and prevent new ones (8.825719ms)
+✔ withdrawal is owner-restricted and terminal (8.476571ms)
+✔ additive migration preserves old applications as submitted (264.368642ms)
+✔ extended profile seed and private CV authentication (137.89931ms)
+✔ entry create, edit, period validation, ownership and delete (17.357172ms)
+✔ profile visibility is enforced for both details and discovery including connections (16.811512ms)
+✔ profile images validate type, transfer bytes, and protect cover visibility (19.085189ms)
+✔ CV export escapes user-controlled fields and returns download attachment (3.804662ms)
+✔ additive schema migration preserves v0.1 records (3.863309ms)
+ℹ tests 25
 ℹ suites 0
-ℹ pass 15
+ℹ pass 25
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 953.301462
+ℹ duration_ms 922.906146

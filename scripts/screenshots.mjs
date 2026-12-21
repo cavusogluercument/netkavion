@@ -26,8 +26,9 @@ try{
  await page.locator('.post').first().waitFor();
  await shot('02-feed');
  await page.setViewportSize({width:390,height:844});await shot('13-mobile-feed');
+ await page.evaluate(()=>document.fonts.ready);
  const width=await page.evaluate(()=>document.documentElement.scrollWidth);
- if(width>390)throw Error('Mobile overflow: '+width);
+ if(width>390)throw Error('Mobile overflow: '+width+' '+JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>390&&!e.closest('.sidebar,.tabs')).slice(0,15).map(e=>[e.className,e.getBoundingClientRect().right]))));
  await page.setViewportSize({width:1440,height:1050});
  const routes=[['network','Profesyonel ağın','03-network'],['jobs','Kariyer fırsatları','04-jobs'],['messages','Mesajlar','05-messages'],['companies','Şirketleri keşfet','06-companies'],['notifications','Bildirimler','07-notifications'],['profile','Profilim','08-profile'],['saved','Kaydedilenler','09-saved']];
  for(const [route,title,name] of routes){
@@ -102,6 +103,52 @@ try{
  await page.locator('#chat-form button').click();
  await page.getByText('Tarayıcıdan yeni mesaj',{exact:false}).first().waitFor();
  
+
+ // Two independent browser sessions validate the complete employer/candidate workflow.
+ await page.goto(base+'/#employer');await page.getByRole('heading',{name:'İşveren paneli',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Yeni şirket'}).click();
+ for(const [name,value] of Object.entries({name:'Arden Product Studio',sector:'Dijital ürün ve teknoloji',location:'Ankara, Türkiye',bio:'Erişilebilir dijital ürünler geliştiren örnek tasarım ve mühendislik ekibi.'}))await page.locator('#company-form [name='+name+']').fill(value);
+ await shot('23-company-create');await page.getByRole('button',{name:'Şirketi kaydet'}).click();
+ await page.getByRole('heading',{name:'Arden Product Studio',exact:true}).waitFor();
+ await page.getByRole('button',{name:'İlan oluştur'}).click();
+ for(const [name,value] of Object.entries({title:'Product Experience Engineer',location:'Ankara',description:'Ürün tasarımı ve yazılım ekipleriyle birlikte erişilebilir deneyimler geliştir. Prototip, test ve tasarım sistemleri süreçlerine katkı sağla.',skills:'TypeScript,Figma,Accessibility'}))await page.locator('#recruiting-job-form [name='+name+']').fill(value);
+ await shot('24-job-publish');await page.getByRole('button',{name:'İlanı yayınla'}).click();
+ await page.getByRole('heading',{name:'Product Experience Engineer',exact:true,level:2}).waitFor();
+ const candidateContext=await browser.newContext({viewport:{width:1440,height:1050},deviceScaleFactor:1});
+ const candidate=await candidateContext.newPage();candidate.on('pageerror',e=>errors.push(e.message));candidate.on('response',r=>{if(r.status()>=500)errors.push(r.status()+' '+r.url());});
+ await candidate.goto(base);
+ await candidate.getByRole('button',{name:'Kayıt ol',exact:true}).click();
+ await candidate.locator('#auth-form input[name=name]').fill('Elif Örnek');
+ await candidate.locator('#auth-form input[name=email]').fill('elif@example.test');
+ await candidate.locator('#auth-form input[name=password]').fill('DemoCandidatePass!2026');
+ await candidate.getByRole('button',{name:'Hesap oluştur',exact:true}).click();await candidate.getByRole('heading',{name:'Merhaba, Elif!'}).waitFor();
+ await candidate.goto(base+'/#jobs');await candidate.getByRole('heading',{name:'Kariyer fırsatları',exact:true}).waitFor();
+ await candidate.locator('#job-search input').fill('Product Experience Engineer');await candidate.getByRole('button',{name:'Filtrele'}).click();
+ await candidate.getByRole('heading',{name:'Product Experience Engineer',exact:true,level:1}).waitFor();
+ await candidate.getByRole('button',{name:'Başvur',exact:true}).click();await candidate.locator('#apply-form textarea').fill('Erişilebilir ürün tasarımı ve frontend geliştirme deneyimimi ekibinizle paylaşmak isterim.');
+ await candidate.getByRole('button',{name:'Başvuruyu kaydet'}).click();await candidate.getByRole('button',{name:'Başvuruldu',exact:true}).waitFor();
+ await page.reload();await page.getByRole('heading',{name:'Elif Örnek',exact:true}).waitFor();await shot('25-employer-dashboard');
+ await page.locator('.stage-form select').selectOption('reviewing');await page.getByRole('button',{name:'Durumu güncelle'}).click();await page.getByText('İncelemede',{exact:true}).first().waitFor();
+ await page.locator('.stage-form select').selectOption('interview');await page.getByRole('button',{name:'Durumu güncelle'}).click();await page.getByText('Mülakat',{exact:true}).first().waitFor();await shot('26-applicant-pipeline');
+ await candidate.goto(base+'/#applications');await candidate.getByRole('heading',{name:'Başvuru takibim',exact:true}).waitFor();
+ await candidate.getByText('Mülakat',{exact:true}).first().waitFor();await candidate.getByText('Durum geçmişi',{exact:true}).click();
+ await candidate.screenshot({path:'docs/screenshots/27-application-tracking.png'});console.log('Captured 27-application-tracking');
+ await page.getByRole('button',{name:'Başvuruları kapat'}).click();await page.getByRole('button',{name:'İlanı yeniden aç'}).waitFor();
+ await page.getByRole('button',{name:'İlanı yeniden aç'}).click();await page.getByRole('button',{name:'Başvuruları kapat'}).waitFor();
+ await candidate.getByRole('button',{name:'Başvuruyu geri çek'}).click();await candidate.getByRole('button',{name:'Geri çek',exact:true}).click();await candidate.getByText('Geri çekildi',{exact:true}).first().waitFor();
+ await page.reload();await page.getByText('Geri çekildi',{exact:true}).waitFor();
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>document.fonts.ready);await shot('28-mobile-employer');
+ if(await page.evaluate(()=>document.documentElement.scrollWidth)>390)throw Error('Mobile employer overflow');
+ await candidate.goto(base+'/#profile');await candidate.getByRole('heading',{name:'Profilim',exact:true}).waitFor();
+ await candidate.getByRole('button',{name:'Hesap güvenliği'}).click();
+ await candidate.screenshot({path:'docs/screenshots/29-account-security.png'});console.log('Captured 29-account-security');
+ await candidate.locator('#password-form input[name=current_password]').fill('DemoCandidatePass!2026');
+ await candidate.locator('#password-form input[name=new_password]').fill('NewCandidatePass!2026');
+ await candidate.getByRole('button',{name:'Parolayı değiştir'}).click();await candidate.getByText('Parolan güncellendi.',{exact:true}).waitFor();
+ await candidate.getByRole('button',{name:'Çıkış yap'}).click();await candidate.getByRole('heading',{name:'Tekrar hoş geldin'}).waitFor();
+ await candidate.locator('#auth-form input[name=email]').fill('elif@example.test');await candidate.locator('#auth-form input[name=password]').fill('NewCandidatePass!2026');
+ await candidate.getByRole('button',{name:'Giriş yap',exact:true}).click();await candidate.getByRole('heading',{name:'Merhaba, Elif!'}).waitFor();
+ await candidateContext.close();
  if(errors.length)throw Error('Browser errors: '+errors.join('; '));
- console.log('Browser smoke: PASS (login, all 8 routes, post, like, bookmark, comment, apply, profile, send message, mobile, entry CRUD, privacy, media upload/delete, CV, member profile)');
+ console.log('Browser smoke: PASS (login, all core routes, post, like, bookmark, comment, apply, profile, send message, mobile, entry CRUD, privacy, media upload/delete, CV, member profile, company creation, job publish/close/reopen, applicant tracking, withdrawal, employer mobile, password change and re-login)');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

@@ -2,6 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {people, companies, jobs} from './seed.mjs';
+import {setupEmployer} from './employer.mjs';
 import {setupProfiles,seedProfile} from './profile.mjs';
 import {scryptSync, randomBytes, timingSafeEqual} from 'node:crypto';
 
@@ -27,6 +28,7 @@ export function init(path){
  CREATE TABLE IF NOT EXISTS notifications(id INTEGER PRIMARY KEY,user_id INTEGER REFERENCES users(id),body TEXT NOT NULL,kind TEXT NOT NULL,read INTEGER DEFAULT 0,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
  `);
  setupProfiles(db);
+ setupEmployer(db);
  if(!db.prepare('SELECT count(*) AS n FROM users').get().n){
   db.exec('BEGIN');
   try{

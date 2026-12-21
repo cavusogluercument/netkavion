@@ -1,3 +1,8 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> netkavion@1.0.0 screenshots
+> node scripts/screenshots.mjs
+
 Captured 01-login
 Captured 15-register
 Captured 02-feed
@@ -20,4 +25,11 @@ Captured 09-saved
 Captured 10-create-post
 Captured 11-job-application
 Captured 12-profile-edit
-Browser smoke: PASS (login, all 8 routes, post, like, bookmark, comment, apply, profile, send message, mobile, entry CRUD, privacy, media upload/delete, CV, member profile)
+Captured 23-company-create
+Captured 24-job-publish
+Captured 25-employer-dashboard
+Captured 26-applicant-pipeline
+Captured 27-application-tracking
+Captured 28-mobile-employer
+Captured 29-account-security
+Browser smoke: PASS (login, all core routes, post, like, bookmark, comment, apply, profile, send message, mobile, entry CRUD, privacy, media upload/delete, CV, member profile, company creation, job publish/close/reopen, applicant tracking, withdrawal, employer mobile, password change and re-login)

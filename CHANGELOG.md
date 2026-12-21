@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0 — 2026-12-21 (local portfolio release)
+
+- Employer-owned companies; publish/edit/close/reopen job listings.
+- Applicant workflow with allowed status transitions, applicant-only history, notifications and withdrawal.
+- New account-security controls: password rotation invalidating prior sessions, revoke other sessions, and bounded process-local rate limiting.
+- Additive recruiting schema and explicit authorization, with legacy applications retained.
+- Fixed responsive mobile overflow identified by GitHub Actions in v0.2.
+- Two-account Chromium end-to-end scenario, 25 passing local API tests, 29 actual application screenshots, and updated bilingual guide.
+- Final portfolio scope; production readiness remains a separate project.
+
 ## 0.2.0 — 2026-12-20
 - Profile experience, education, project and certificate entries with owner-only CRUD.
 - Avatar and cover upload/removal, browser resizing and basic server validation.

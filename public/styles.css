@@ -71,3 +71,13 @@ h1,h2,h3,.candidate-note,.recruit-company p{overflow-wrap:anywhere}
  .stage-form{flex-wrap:wrap}.stage-form label{min-width:140px}
  .composer .compose-text{min-width:0;overflow-wrap:anywhere}.composer .row-between{flex-wrap:wrap}
 }
+
+/* Prevent intrinsic widths of scrollable tabs from expanding implicit grid tracks.
+   This also handles wider Linux fallback fonts in the GitHub Chromium runner. */
+.stack{grid-template-columns:minmax(0,1fr)}
+.stack>*{min-width:0}
+.feed-layout>*,.feed-layout .stack>div,.profile-layout>*{min-width:0}
+.tabs{width:100%;min-width:0;max-width:100%;overflow-x:auto}
+@media(max-width:600px){
+ .feed-layout,.feed-layout .stack,.aside{grid-template-columns:minmax(0,1fr);width:100%}
+}

@@ -29,6 +29,10 @@ try{
  await page.evaluate(()=>document.fonts.ready);
  const width=await page.evaluate(()=>document.documentElement.scrollWidth);
  if(width>390)throw Error('Mobile overflow: '+width+' '+JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>390&&!e.closest('.sidebar,.tabs')).slice(0,15).map(e=>[e.className,e.getBoundingClientRect().right]))));
+ // Verify min-content behavior with larger tab labels, mimicking wider fallback fonts.
+ const wideLabelStyle=await page.addStyleTag({content:'.tabs .tab{font-size:16px;letter-spacing:.4px}'});
+ if(await page.evaluate(()=>document.documentElement.scrollWidth)>390)throw Error('Mobile overflow with wider labels');
+ await wideLabelStyle.evaluate(e=>e.remove());
  await page.setViewportSize({width:1440,height:1050});
  const routes=[['network','Profesyonel ağın','03-network'],['jobs','Kariyer fırsatları','04-jobs'],['messages','Mesajlar','05-messages'],['companies','Şirketleri keşfet','06-companies'],['notifications','Bildirimler','07-notifications'],['profile','Profilim','08-profile'],['saved','Kaydedilenler','09-saved']];
  for(const [route,title,name] of routes){
